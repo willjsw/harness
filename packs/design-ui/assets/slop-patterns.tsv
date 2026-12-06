@@ -1,0 +1,9 @@
+Tailwind 보라 계열 팔레트	(bg|text|from|to|via|border|ring|fill|stroke)-(indigo|violet|purple|fuchsia)-[0-9]{2,3}
+보라 계열 hex	#(6366f1|4f46e5|8b5cf6|7c3aed|a855f7|9333ea)
+그라데이션 텍스트	bg-clip-text|background-clip: *text
+Inter 서체	font-family:[^;]*Inter([^a-zA-Z]|$)|import *\{[^}]*Inter[^}]*\} *from
+Space Grotesk 서체	Space[ _+]?Grotesk
+유리 질감	backdrop-blur|backdrop-filter
+자간 대문자 라벨	uppercase[^"`]*tracking-(wide|wider|widest)|tracking-(wide|wider|widest)[^"`]*uppercase
+큰 곡률	rounded-(2xl|3xl)
+펄스 장식(스켈레톤 외 확인)	animate-pulse|animate-ping
