@@ -22,6 +22,12 @@ harness 는 작업에 필요한 가이드, 스크립트, 에셋을 팩 단위로
 
 ```
 harness/
+├── AGENTS.md               # 저장소 유지보수 규칙 (CLAUDE.md 가 import)
+├── CLAUDE.md
+├── .github/
+│   ├── pull_request_template.md       # 작업 브랜치 → develop
+│   ├── PULL_REQUEST_TEMPLATE/release.md # develop → main
+│   └── workflows/auto-merge-develop.yml
 ├── bin/harness             # 코어 (조회, 로드, 실행)
 ├── install/
 │   ├── install-claude.sh   # Claude Code 연결
@@ -54,7 +60,7 @@ harness/
 | 1 | `harness` 명령 링크 | `~/.local/bin/harness` | 어느 폴더에서든 `harness` 를 실행 |
 | 2 | 팩별 스킬 링크 | 팩 폴더의 `SKILL.md` → `PACK.md`, `~/.claude/skills/<name>` → 팩 폴더 | Claude 가 스킬 목록에서 팩을 선택 |
 | 3 | 공통 규칙 import | `~/.claude/CLAUDE.md` 의 「문서 작성」 절 | 모든 세션에 문서 작성 공통 규칙을 적용 |
-| 4 | `SessionStart` hook | `~/.claude/settings.json` | 세션 시작 시 `harness list` 결과와 팩 수정 제안 규칙을 맥락에 주입 |
+| 4 | `SessionStart` hook | `~/.claude/settings.json` | 세션 시작 시 `harness list` 결과, 팩 수정 제안 규칙, 유지보수 규칙 안내를 맥락에 주입 |
 | 5 | `PostToolUse` hook | `~/.claude/settings.json` | 마크다운 문서 저장 시 lint 와 표현 사전 검사를 실행하고 경고를 Claude 에 전달 |
 
 - 스킬 이름은 `PACK.md` 프론트매터의 `name` 값이다.
@@ -87,7 +93,7 @@ Claude 에서 harness 연결을 제거하는 경우에는 위 구성 표의 항�
 | 1 | `harness` 명령 링크 | `~/.local/bin/harness` | 어느 폴더에서든 팩을 조회하고 실행 |
 | 2 | 팩별 스킬 링크 | 팩 폴더의 `SKILL.md` → `PACK.md`, `~/.agents/skills/<name>` → 팩 폴더 | Codex 가 요청에 맞는 스킬을 선택 |
 | 3 | 전역 작업 지침 | `~/.codex/AGENTS.md` | 작업 시작 시 목록을 확인하고 관련 팩의 지침을 읽도록 지시 |
-| 4 | `UserPromptSubmit` hook | `~/.codex/hooks.json` | 매 사용자 요청에 팩 목록과 팩 수정 제안 규칙을 주입 |
+| 4 | `UserPromptSubmit` hook | `~/.codex/hooks.json` | 매 사용자 요청에 팩 목록, 팩 수정 제안 규칙, 유지보수 규칙 안내를 주입 |
 
 - 스킬 이름은 `PACK.md` 프론트매터의 `name` 값이다.
   이름이 `_` 로 시작하는 예시 팩은 링크하지 않는다.
@@ -117,6 +123,17 @@ Codex 는 스킬의 `name` 과 `description` 으로 관련 팩을 선택한다.
 
 Codex 에서 harness 연결을 제거하는 경우에는 `~/.agents/skills` 의 harness 팩 링크와 `~/.local/bin/harness` 링크를 삭제한다.
 `AGENTS.md` 에 추가한 하네스 지침과 `hooks.json` 의 harness `UserPromptSubmit` 항목도 삭제한다.
+
+## 저장소 유지보수
+
+harness 저장소 자체를 수정할 때의 브랜치, 커밋, PR, jj 사용 규칙은 `AGENTS.md` 에 둔다.
+`CLAUDE.md` 는 `AGENTS.md` 를 import 하므로 Claude 와 Codex 가 같은 규칙을 읽는다.
+다른 프로젝트 세션에서 harness 파일을 수정하는 경우에는 세션 시작 hook 의 안내문이 `AGENTS.md` 를 가리킨다.
+
+| 브랜치 | 병합 방식 |
+| --- | --- |
+| 작업 브랜치 → `develop` | `auto-merge-develop` workflow 가 자동 승인 후 병합 |
+| `develop` → `main` | 릴리스 템플릿(`release.md`)으로 PR 을 생성하고 개발자가 직접 병합 |
 
 ## 에이전트의 팩 사용 흐름
 
