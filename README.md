@@ -25,7 +25,8 @@ harness/
 ├── AGENTS.md               # 저장소 유지보수 규칙 (CLAUDE.md 가 import)
 ├── CLAUDE.md
 ├── .github/
-│   ├── pull_request_template.md
+│   ├── pull_request_template.md       # 작업 브랜치 → develop
+│   ├── PULL_REQUEST_TEMPLATE/release.md # develop → main
 │   └── workflows/auto-merge-develop.yml
 ├── bin/harness             # 코어 (조회, 로드, 실행)
 ├── install/
@@ -132,7 +133,7 @@ harness 저장소 자체를 수정할 때의 브랜치, 커밋, PR, jj 사용 �
 | 브랜치 | 병합 방식 |
 | --- | --- |
 | 작업 브랜치 → `develop` | `auto-merge-develop` workflow 가 자동 승인 후 병합 |
-| `develop` → `main` | 개발자가 직접 병합 |
+| `develop` → `main` | 릴리스 템플릿(`release.md`)으로 PR 을 생성하고 개발자가 직접 병합 |
 
 ## 에이전트의 팩 사용 흐름
 

@@ -145,6 +145,17 @@ harness 저장소는 jj 와 git 을 함께 사용하는 colocated 저장소이�
 - PR 본문은 `.github/pull_request_template.md` 의 형식을 따른다.
 - PR 제목은 첫 커밋의 요약 줄과 같게 기재한다.
 
+### 릴리스 PR
+
+- `develop` 을 `main` 으로 병합하는 PR 은 릴리스 템플릿으로 생성한다.
+
+  ```bash
+  gh pr create --base main --head develop --template release.md --title "release: <YYYY-MM-DD> develop 반영"
+  ```
+
+- 릴리스 PR 은 자동 병합 대상이 아니며, 개발자가 검토 후 직접 병합한다.
+- 에이전트는 개발자가 요청한 경우에만 릴리스 PR 을 생성하고, 병합하지 않는다.
+
 ## 변경 후 점검
 
 - 가이드 마크다운을 수정한 경우에는 `harness run docs-writing lint <파일…>` 와 `harness run docs-writing dict scan <파일…>` 를 실행한다.
