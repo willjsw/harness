@@ -72,6 +72,20 @@ Co-Authored-By: <에이전트 이름과 모델> <주소>
 harness 저장소는 jj 와 git 을 함께 사용하는 colocated 저장소이다.
 커밋, 브랜치, push 는 jj 명령으로 수행한다.
 
+### 작업 사본과 설치된 팩
+
+- 설치 스크립트가 만든 스킬 링크와 hook 은 harness 작업 사본의 파일을 직접 가리킨다.
+  `@` 가 어느 커밋 위에 있는지가 곧 모든 세션이 읽는 팩과 hook 의 버전이다.
+- `jj new`, `jj edit`, `jj rebase` 로 `@` 의 부모를 바꾸면 다른 세션이 사용하는 팩 내용도 즉시 바뀐다.
+- `jj rebase -r <커밋>` 은 그 커밋의 자손(`@` 포함)을 원래 부모 위로 옮긴다.
+  `@` 가 자손인 경우에는 작업 사본에서 해당 커밋의 변경이 사라진다.
+- 작업을 마친 후에는 `@` 를 개발자의 로컬 `main` 과 `develop@origin` 을 모두 포함하는 상태로 되돌린다.
+
+  ```bash
+  jj git fetch
+  jj new main develop@origin   # 두 브랜치를 부모로 갖는 빈 change
+  ```
+
 ### 작업 사본 snapshot
 
 - jj 는 명령을 실행할 때마다 작업 사본의 모든 변경을 현재 change(`@`)에 자동으로 포함한다.
