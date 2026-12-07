@@ -73,7 +73,7 @@ original = path.read_text() if path.exists() else "{}"
 data = json.loads(original)
 groups = data.setdefault("hooks", {}).setdefault("UserPromptSubmit", [])
 command = (
-    "printf '%s\\n' 'harness: 요청에 해당하는 팩은 harness use <팩>으로 읽고 따른다. 팩 지침과 관련된 작업을 사용자가 지적하면, 같은 실수가 반복되지 않도록 그 자리에서 해당 팩의 수정안을 제시한다.'; "
+    "printf '%s\\n' 'harness: 요청에 해당하는 팩은 harness use <팩>으로 읽고 따른다. 팩 지침과 관련된 작업을 사용자가 지적하면, 같은 실수가 반복되지 않도록 그 자리에서 해당 팩의 수정안을 제시한다. harness 저장소의 파일을 수정한 경우에는 ~/harness/AGENTS.md 의 유지보수 규칙을 따른다.'; "
     '"$HOME/.local/bin/harness" list -p'
 )
 found = False

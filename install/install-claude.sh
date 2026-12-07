@@ -65,7 +65,7 @@ path, root = sys.argv[1], sys.argv[2]
 d = json.load(open(path)); hooks = d.setdefault("hooks", {})
 want = {
     "SessionStart": {"matcher": "^(startup|resume|clear|compact)$", "hooks": [{"type": "command", "timeout": 10,
-        "command": f"echo '[harness] 작업 규칙 팩 목록. 요청에 해당하는 팩이 있으면 harness use <팩> 으로 지침을 읽고 따른다. 팩 지침과 관련된 작업을 사용자가 지적하면, 같은 실수가 반복되지 않도록 그 자리에서 해당 팩의 수정안을 제시한다.'; '{root}/bin/harness' list"}]},
+        "command": f"echo '[harness] 작업 규칙 팩 목록. 요청에 해당하는 팩이 있으면 harness use <팩> 으로 지침을 읽고 따른다. 팩 지침과 관련된 작업을 사용자가 지적하면, 같은 실수가 반복되지 않도록 그 자리에서 해당 팩의 수정안을 제시한다. harness 저장소의 파일을 수정한 경우에는 ~/harness/AGENTS.md 의 유지보수 규칙을 따른다.'; '{root}/bin/harness' list"}]},
     "PostToolUse": {"matcher": "Write|Edit", "hooks": [{"type": "command", "timeout": 30,
         "command": f"bash '{root}/packs/docs-writing/scripts/hook.sh'"}]},
 }

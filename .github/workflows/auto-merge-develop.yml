@@ -1,0 +1,29 @@
+# develop 대상 PR 을 자동 승인하고 병합한다. main 병합은 개발자가 직접 수행한다.
+name: auto-merge-develop
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    # 저장소 내부 브랜치의 PR 만 대상으로 한다. 공개 저장소이므로 fork PR 은 제외한다.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR: ${{ github.event.pull_request.html_url }}
+    steps:
+      - run: gh pr review "$PR" --approve --body "develop 자동 병합 규칙에 따라 승인"
+      - run: gh pr merge "$PR" --merge --delete-branch
