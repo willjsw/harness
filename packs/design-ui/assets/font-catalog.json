@@ -1,0 +1,471 @@
+{
+  "basis": {
+    "원본": "기업이나 제품이 실제로 사용하는 서체이며 공개 라이선스로 배포된다",
+    "대체": "독점 서체나 시스템 서체를 대신하도록 설계된 공개 서체이다",
+    "보충": "기업 사용 근거는 없으나 계열별 선택지를 채우기 위해 포함한다",
+    "시스템": "macOS 로컬 앱에서 시스템 폰트 키워드로 사용하는 Apple 서체이다. 웹 서비스에는 사용하지 않는다"
+  },
+  "fonts": [
+    {
+      "family": "Google Sans Flex",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "Google",
+      "basis": "원본",
+      "evidence": "https://design.google/library/google-sans-flex-font"
+    },
+    {
+      "family": "Geist",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "Vercel",
+      "basis": "원본",
+      "evidence": "https://vercel.com/font"
+    },
+    {
+      "family": "Mona Sans",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "GitHub",
+      "basis": "원본",
+      "evidence": "https://github.blog/news-insights/company-news/introducing-mona-sans-and-hubot-sans/"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "IBM",
+      "basis": "원본",
+      "evidence": "https://github.com/IBM/plex"
+    },
+    {
+      "family": "Inter",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "Figma UI, Mozilla",
+      "basis": "원본",
+      "evidence": "https://rsms.me/work/inter/"
+    },
+    {
+      "family": "Google Sans",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "Google",
+      "basis": "원본",
+      "evidence": "https://en.wikipedia.org/wiki/Product_Sans"
+    },
+    {
+      "family": "Roboto",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "Google Material",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/specimen/Roboto/about"
+    },
+    {
+      "family": "Source Sans 3",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "Adobe",
+      "basis": "원본",
+      "evidence": "https://github.com/adobe-fonts/source-sans"
+    },
+    {
+      "family": "Noto Sans",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "Google Noto",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/noto"
+    },
+    {
+      "family": "Hubot Sans",
+      "lang": "en",
+      "cat": "display",
+      "ref": "GitHub",
+      "basis": "원본",
+      "evidence": "https://github.blog/news-insights/company-news/introducing-mona-sans-and-hubot-sans/"
+    },
+    {
+      "family": "Inter Tight",
+      "lang": "en",
+      "cat": "display",
+      "ref": "Inter 제목용",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/specimen/Inter+Tight/about"
+    },
+    {
+      "family": "Google Sans Flex",
+      "lang": "en",
+      "cat": "display",
+      "ref": "Google",
+      "basis": "원본",
+      "evidence": "https://design.google/library/google-sans-flex-font"
+    },
+    {
+      "family": "Mona Sans",
+      "lang": "en",
+      "cat": "display",
+      "ref": "GitHub",
+      "basis": "원본",
+      "evidence": "https://github.blog/news-insights/company-news/introducing-mona-sans-and-hubot-sans/"
+    },
+    {
+      "family": "Geist",
+      "lang": "en",
+      "cat": "display",
+      "ref": "Vercel",
+      "basis": "원본",
+      "evidence": "https://vercel.com/font"
+    },
+    {
+      "family": "Literata",
+      "lang": "en",
+      "cat": "serif",
+      "ref": "Google Play Books",
+      "basis": "원본",
+      "evidence": "https://en.wikipedia.org/wiki/Literata"
+    },
+    {
+      "family": "Source Serif 4",
+      "lang": "en",
+      "cat": "serif",
+      "ref": "Adobe",
+      "basis": "원본",
+      "evidence": "https://github.com/adobe-fonts/source-serif"
+    },
+    {
+      "family": "IBM Plex Serif",
+      "lang": "en",
+      "cat": "serif",
+      "ref": "IBM",
+      "basis": "원본",
+      "evidence": "https://github.com/IBM/plex"
+    },
+    {
+      "family": "Noto Serif",
+      "lang": "en",
+      "cat": "serif",
+      "ref": "Google Noto",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/noto"
+    },
+    {
+      "family": "Roboto Serif",
+      "lang": "en",
+      "cat": "serif",
+      "ref": "Google",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/specimen/Roboto+Serif/about"
+    },
+    {
+      "family": "Google Sans Code",
+      "lang": "en",
+      "cat": "monospace",
+      "ref": "Google",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/specimen/Google+Sans+Code/about"
+    },
+    {
+      "family": "Geist Mono",
+      "lang": "en",
+      "cat": "monospace",
+      "ref": "Vercel",
+      "basis": "원본",
+      "evidence": "https://vercel.com/font"
+    },
+    {
+      "family": "Monaspace Neon",
+      "lang": "en",
+      "cat": "monospace",
+      "ref": "GitHub Next",
+      "basis": "원본",
+      "evidence": "https://github.com/githubnext/monaspace"
+    },
+    {
+      "family": "JetBrains Mono",
+      "lang": "en",
+      "cat": "monospace",
+      "ref": "JetBrains IDE",
+      "basis": "원본",
+      "evidence": "https://www.jetbrains.com/lp/mono/"
+    },
+    {
+      "family": "IBM Plex Mono",
+      "lang": "en",
+      "cat": "monospace",
+      "ref": "IBM",
+      "basis": "원본",
+      "evidence": "https://github.com/IBM/plex"
+    },
+    {
+      "family": "Roboto Mono",
+      "lang": "en",
+      "cat": "monospace",
+      "ref": "Google Material",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/specimen/Roboto+Mono/about"
+    },
+    {
+      "family": "Monaspace Argon",
+      "lang": "en",
+      "cat": "monospace",
+      "ref": "GitHub Next",
+      "basis": "원본",
+      "evidence": "https://github.com/githubnext/monaspace"
+    },
+    {
+      "family": "Pretendard Variable",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "system-ui 대체",
+      "basis": "대체",
+      "evidence": "https://github.com/orioncactus/pretendard",
+      "css": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    },
+    {
+      "family": "Wanted Sans Variable",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "원티드",
+      "basis": "원본",
+      "evidence": "https://github.com/wanteddev/wanted-sans",
+      "css": "https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
+    },
+    {
+      "family": "NanumSquare Neo",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "네이버",
+      "basis": "원본",
+      "evidence": "https://designcompass.org/2022/10/11/nanumsqaure-neo/",
+      "faces": {
+        "300": "https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-aLt.woff",
+        "400": "https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-bRg.woff",
+        "700": "https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff",
+        "800": "https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff",
+        "900": "https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-eHv.woff"
+      }
+    },
+    {
+      "family": "Spoqa Han Sans Neo",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "스포카",
+      "basis": "원본",
+      "evidence": "https://github.com/spoqa/spoqa-han-sans",
+      "css": "https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css"
+    },
+    {
+      "family": "42dot Sans",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "42dot",
+      "basis": "원본",
+      "evidence": "https://github.com/42dot/42dot-Sans"
+    },
+    {
+      "family": "Asta Sans",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "42dot",
+      "basis": "원본",
+      "evidence": "https://www.sandollcloud.com/free-font/22252/Asta-Sans"
+    },
+    {
+      "family": "Noto Sans KR",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "Google Noto",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/noto"
+    },
+    {
+      "family": "IBM Plex Sans KR",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "IBM",
+      "basis": "원본",
+      "evidence": "https://github.com/IBM/plex"
+    },
+    {
+      "family": "Nanum Gothic",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "네이버",
+      "basis": "원본",
+      "evidence": "https://hangeul.naver.com/font"
+    },
+    {
+      "family": "NanumSquare Neo",
+      "lang": "ko",
+      "cat": "display",
+      "ref": "네이버",
+      "basis": "원본",
+      "evidence": "https://designcompass.org/2022/10/11/nanumsqaure-neo/"
+    },
+    {
+      "family": "Wanted Sans Variable",
+      "lang": "ko",
+      "cat": "display",
+      "ref": "원티드",
+      "basis": "원본",
+      "evidence": "https://github.com/wanteddev/wanted-sans"
+    },
+    {
+      "family": "Pretendard Variable",
+      "lang": "ko",
+      "cat": "display",
+      "ref": "system-ui 대체",
+      "basis": "대체",
+      "evidence": "https://github.com/orioncactus/pretendard"
+    },
+    {
+      "family": "42dot Sans",
+      "lang": "ko",
+      "cat": "display",
+      "ref": "42dot",
+      "basis": "원본",
+      "evidence": "https://github.com/42dot/42dot-Sans"
+    },
+    {
+      "family": "Black Han Sans",
+      "lang": "ko",
+      "cat": "display",
+      "ref": "Google Fonts",
+      "basis": "보충",
+      "evidence": "https://fonts.google.com/specimen/Black+Han+Sans"
+    },
+    {
+      "family": "MaruBuri",
+      "lang": "ko",
+      "cat": "serif",
+      "ref": "네이버",
+      "basis": "원본",
+      "evidence": "https://hangeul.naver.com/font",
+      "faces": {
+        "300": "https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2",
+        "400": "https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2",
+        "600": "https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2",
+        "700": "https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2"
+      }
+    },
+    {
+      "family": "Nanum Myeongjo",
+      "lang": "ko",
+      "cat": "serif",
+      "ref": "네이버",
+      "basis": "원본",
+      "evidence": "https://hangeul.naver.com/font"
+    },
+    {
+      "family": "Noto Serif KR",
+      "lang": "ko",
+      "cat": "serif",
+      "ref": "Google Noto",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/noto"
+    },
+    {
+      "family": "Gowun Batang",
+      "lang": "ko",
+      "cat": "serif",
+      "ref": "Google Fonts",
+      "basis": "보충",
+      "evidence": "https://fonts.google.com/specimen/Gowun+Batang"
+    },
+    {
+      "family": "Hahmlet",
+      "lang": "ko",
+      "cat": "serif",
+      "ref": "Google Fonts",
+      "basis": "보충",
+      "evidence": "https://fonts.google.com/specimen/Hahmlet"
+    },
+    {
+      "family": "Nanum Gothic Coding",
+      "lang": "ko",
+      "cat": "monospace",
+      "ref": "네이버",
+      "basis": "원본",
+      "evidence": "https://hangeul.naver.com/font"
+    },
+    {
+      "family": "Pretendard Variable",
+      "lang": "ko",
+      "cat": "monospace",
+      "ref": "system-ui 대체",
+      "basis": "대체",
+      "evidence": "https://github.com/orioncactus/pretendard"
+    },
+    {
+      "family": "Spoqa Han Sans Neo",
+      "lang": "ko",
+      "cat": "monospace",
+      "ref": "스포카",
+      "basis": "원본",
+      "evidence": "https://github.com/spoqa/spoqa-han-sans"
+    },
+    {
+      "family": "IBM Plex Sans KR",
+      "lang": "ko",
+      "cat": "monospace",
+      "ref": "IBM",
+      "basis": "원본",
+      "evidence": "https://github.com/IBM/plex"
+    },
+    {
+      "family": "Noto Sans KR",
+      "lang": "ko",
+      "cat": "monospace",
+      "ref": "Google Noto",
+      "basis": "원본",
+      "evidence": "https://fonts.google.com/noto"
+    },
+    {
+      "family": "system-ui",
+      "lang": "en",
+      "cat": "sans-serif",
+      "ref": "macOS 앱: SF Pro",
+      "basis": "시스템",
+      "system": true,
+      "evidence": "https://developer.apple.com/fonts/"
+    },
+    {
+      "family": "system-ui",
+      "lang": "ko",
+      "cat": "sans-serif",
+      "ref": "macOS 앱: Apple SD Gothic Neo",
+      "basis": "시스템",
+      "system": true,
+      "evidence": "https://developer.apple.com/fonts/system-fonts/"
+    },
+    {
+      "family": "ui-serif",
+      "lang": "en",
+      "cat": "serif",
+      "ref": "macOS 앱: New York",
+      "basis": "시스템",
+      "system": true,
+      "evidence": "https://developer.apple.com/fonts/"
+    },
+    {
+      "family": "ui-monospace",
+      "lang": "en",
+      "cat": "monospace",
+      "ref": "macOS 앱: SF Mono",
+      "basis": "시스템",
+      "system": true,
+      "evidence": "https://developer.apple.com/fonts/"
+    },
+    {
+      "family": "system-ui",
+      "lang": "ko",
+      "cat": "monospace",
+      "ref": "macOS 앱: Apple SD Gothic Neo",
+      "basis": "시스템",
+      "system": true,
+      "evidence": "https://developer.apple.com/fonts/system-fonts/"
+    }
+  ]
+}
