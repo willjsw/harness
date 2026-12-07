@@ -150,8 +150,13 @@ harness 저장소는 jj 와 git 을 함께 사용하는 colocated 저장소이�
 - `develop` 을 `main` 으로 병합하는 PR 은 릴리스 템플릿으로 생성한다.
 
   ```bash
-  gh pr create --base main --head develop --template release.md --title "release: <YYYY-MM-DD> develop 반영"
+  # 템플릿을 복사하여 내용을 채운 뒤 본문 파일로 전달한다
+  gh pr create --base main --head develop --title "release: <YYYY-MM-DD> develop 반영" --body-file <작성한 본문 파일>
   ```
+
+- `gh pr create --template` 은 대화형 실행에서만 동작하므로 에이전트는 `--body-file` 을 사용한다.
+- 개발자가 웹에서 생성하는 경우에는 비교 화면 주소에 `?template=release.md` 를 붙여 템플릿을 불러온다.
+  예: `https://github.com/willjsw/harness/compare/main...develop?template=release.md`
 
 - 릴리스 PR 은 자동 병합 대상이 아니며, 개발자가 검토 후 직접 병합한다.
 - 에이전트는 개발자가 요청한 경우에만 릴리스 PR 을 생성하고, 병합하지 않는다.
