@@ -1,0 +1,19 @@
+# 모든 PR 의 Assignee 를 저장소 소유자로 지정한다.
+name: assign-owner
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  assign:
+    # fork PR 은 토큰이 읽기 전용이므로 제외한다.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - run: gh pr edit "${{ github.event.pull_request.html_url }}" --add-assignee "${{ github.repository_owner }}"

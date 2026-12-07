@@ -139,7 +139,10 @@ harness 저장소는 jj 와 git 을 함께 사용하는 colocated 저장소이�
 
 ## PR 작성
 
-- PR 은 `gh pr create --base develop --head <브랜치>` 로 생성한다.
+- PR 은 `gh pr create --base develop --head <브랜치> --assignee @me` 로 생성한다.
+- PR 의 Assignee 는 대상 브랜치와 관계없이 항상 저장소 소유자 계정으로 지정한다.
+  `@me` 는 `gh` 에 로그인한 저장소 소유자 계정을 가리킨다.
+  `assign-owner` workflow 가 PR 생성 시 저장소 소유자를 Assignee 로 다시 지정하므로, 누락된 경우에도 보정된다.
 - PR 은 Draft 로 생성하지 않는다.
   Draft PR 은 자동 병합 대상에서 제외된다.
 - PR 본문은 `.github/pull_request_template.md` 의 형식을 따른다.
@@ -151,7 +154,7 @@ harness 저장소는 jj 와 git 을 함께 사용하는 colocated 저장소이�
 
   ```bash
   # 템플릿을 복사하여 내용을 채운 뒤 본문 파일로 전달한다
-  gh pr create --base main --head develop --title "release: <YYYY-MM-DD> develop 반영" --body-file <작성한 본문 파일>
+  gh pr create --base main --head develop --title "release: <YYYY-MM-DD> develop 반영" --assignee @me --body-file <작성한 본문 파일>
   ```
 
 - `gh pr create --template` 은 대화형 실행에서만 동작하므로 에이전트는 `--body-file` 을 사용한다.
