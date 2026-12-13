@@ -1,5 +1,6 @@
 ---
 name: design-ui
+uses: design-ui-macos
 description: 코딩 에이전트로 WebFront 화면이나 시스템 UI 를 만들 때 범용 기본값으로 수렴하지 않도록 맥락 정의와 HTML 시안 생성, 고정, 구현, 시각 검증, 감사 순서로 진행하는 디자인 워크플로우. "UI 디자인", "화면 디자인", "랜딩 페이지 만들어줘", "대시보드 디자인", "AI 티 안 나게", "디자인 리뷰", "DESIGN.md 만들어줘" 요청 시 사용.
 ---
 
@@ -38,6 +39,7 @@ description: 코딩 에이전트로 WebFront 화면이나 시스템 UI 를 만�
   사용자는 문서보다 실제 화면을 보고 맥락과 방향을 더 정확하게 판단하기 때문이다.
 - 사용자의 승인 없이 시안 단계와 고정 단계를 넘기지 않는다.
 - 서체, 색, 레이아웃, 상호작용의 판단은 `PRODUCT.md` 의 제품 종류(웹 서비스, macOS 로컬 앱, 모바일 앱, 사내 도구)에 따라 달라진다.
+- 제품 종류가 macOS 로컬 앱인 경우에는 `harness use design-ui-macos` 로 사용자 확정 macOS 앱 규칙을 읽고 모든 단계에 함께 적용한다.
   HTML 시안은 제품 종류와 무관하게 사용하는 표현 수단이며, 웹 서비스를 전제하지 않는다.
   제품 종류별 기준은 `guide/explore.md` 의 제품 종류별 판단 절을 따른다.
 - 프로젝트에 `DESIGN.md` 와 `tokens.css` 가 이미 있는 경우에는 구현 단계부터 시작한다.
@@ -82,3 +84,6 @@ Claude Design, Google Stitch, Variant, Mobbin, Figma, Paper 등 외부 서비스
   `harness run design-ui toolbar <시안.html...> [--pick 역할.en=A,B,C,D,E] [--pick 역할.ko=...] [--all]`
 - `assets/toolbar.js`: 비교 툴바 본체
 - `assets/font-catalog.json`: 비교 툴바의 레퍼런스 폰트 목록(사용 기업, 근거 수준, 근거 출처)
+- `assets/macos-glass.css`: macOS 로컬 앱 기본 스타일(Liquid Glass)의 재질, 토큰, 컴포넌트.
+  시안 폴더에 `glass.css` 로 복사하여 사용
+- `assets/macos-glass.palettes.json`: macOS 로컬 앱 시안의 기본 팔레트(시스템 다크, 색각 이상 대응, 대비 증가)와 대비 검사 쌍

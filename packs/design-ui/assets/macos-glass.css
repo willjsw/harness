@@ -1,0 +1,115 @@
+/*
+ * macOS Liquid Glass 기본 재질(macOS 27 Golden Gate 기준).
+ * design-ui 팩의 macOS 로컬 앱 기본 스타일. 시안 폴더에 glass.css 로 복사하여 사용한다.
+ * 아래 :root 의 토큰은 기본값이며, 시안의 :root 에서 덮어쓴다.
+ * 재질 규칙: 크롬(사이드바, 툴바, 인스펙터, 결정 막대)만 유리, 본문은 불투명 콘텐츠 면.
+ */
+:root {
+  --font-body: system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', monospace;
+  --font-display: system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --surface: #FFFFFF;
+  --ink: #1D1D1F;
+  --ink-2: #6E6E73;
+  --accent: #0064D1;
+  --accent-ink: #0064D1;
+  --on-accent: #FFFFFF;
+  --ok: #248A3D;
+  --warn: #B25000;
+  --danger: #D70015;
+  --rim: #FFFFFF;
+  --shadow: #000000;
+  --wall-1: #A9C8E8; --wall-2: #E9C3A6; --wall-3: #E4EBF3; --wall-4: #C9D5E3;
+  --tint: 62%;
+  --r-win: 14px; --r-panel: 12px; --r-ctl: 8px; --r-key: 4px;
+  --tl-1: #FF5F57; --tl-2: #FEBC2E; --tl-3: #28C840;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1E1E20; --ink: #F5F5F7; --ink-2: #A1A1A6;
+    --accent: #0A6FE0; --accent-ink: #5AA9FF; --on-accent: #FFFFFF;
+    --ok: #30D158; --warn: #FFB340; --danger: #FF6961;
+    --wall-1: #1C344F; --wall-2: #4A2C20; --wall-3: #0F141C; --wall-4: #1A212C;
+  }
+}
+/* 파생 토큰: 시안에서 덮어쓰지 않는다 */
+:root {
+  --glass-bg: color-mix(in srgb, var(--surface) var(--tint), transparent);
+  --glass-fx: blur(24px) saturate(180%);
+  --glass-edge: inset 0 .5px 0 color-mix(in srgb, var(--rim) 70%, transparent),
+                inset 0 0 0 .5px color-mix(in srgb, var(--rim) 18%, transparent),
+                0 8px 24px color-mix(in srgb, var(--shadow) 8%, transparent);
+  --content-bg: color-mix(in srgb, var(--surface) 94%, transparent);
+  --raised: color-mix(in srgb, var(--ink) 6%, transparent);
+  --raised-2: color-mix(in srgb, var(--ink) 10%, transparent);
+  --hair: color-mix(in srgb, var(--ink) 9%, transparent);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body); color: var(--ink); font-size: 13px; line-height: 1.5;
+  word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased;
+  min-height: 100vh; padding: 24px 0;
+  background:
+    radial-gradient(900px 620px at 10% 6%, var(--wall-1), transparent 66%),
+    radial-gradient(1000px 720px at 92% 94%, var(--wall-2), transparent 64%),
+    linear-gradient(155deg, var(--wall-3), var(--wall-4));
+}
+
+/* 창과 재질 */
+.win {
+  width: 1280px; height: 800px; margin: 0 auto; position: relative; overflow: hidden; border-radius: var(--r-win);
+  box-shadow: 0 0 0 .5px color-mix(in srgb, var(--ink) 22%, transparent), 0 24px 64px color-mix(in srgb, var(--shadow) 28%, transparent);
+}
+.glass { background: var(--glass-bg); backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); box-shadow: var(--glass-edge); }
+.content { background: var(--content-bg); backdrop-filter: blur(40px) saturate(150%); -webkit-backdrop-filter: blur(40px) saturate(150%); }
+.lights { display: flex; gap: 8px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--tl-1); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--ink) 22%, transparent); }
+.lights i:nth-child(2) { background: var(--tl-2); }
+.lights i:nth-child(3) { background: var(--tl-3); }
+
+/* 버튼: 본문 안은 둥근 사각형, 툴바 위 유리 컨트롤만 캡슐 */
+button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 28px; padding: 0 12px;
+  border: 0; border-radius: var(--r-ctl); font: inherit; font-size: 13px; font-weight: 500; white-space: nowrap;
+  color: var(--ink); background: var(--raised); cursor: pointer;
+  transition: background-color .15s var(--ease), transform .15s var(--ease);
+}
+button:hover { background: var(--raised-2); }
+button:active { transform: scale(.98); }
+button.pri { background: var(--accent); color: var(--on-accent); }
+button.pri:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+button.quiet { background: transparent; color: var(--ink-2); }
+button.quiet:hover { background: var(--raised); color: var(--ink); }
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cap {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12px; color: var(--ink-2);
+  background: var(--glass-bg); backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); box-shadow: var(--glass-edge);
+}
+
+/* 유리 투명도 조절(Golden Gate 의 투명 ↔ 색조 슬라이더) */
+.tint-ctl input { width: 80px; accent-color: var(--accent); }
+
+/* 세그먼트 컨트롤 */
+.segmented { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--r-ctl); background: var(--raised); }
+.segmented > * { height: 24px; padding: 0 10px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 12px; color: var(--ink-2); cursor: pointer; transition: background-color .15s var(--ease); }
+.segmented > .on { background: var(--content-bg); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow) 14%, transparent); }
+.segmented.glassy { border-radius: 999px; padding: 3px; background: var(--glass-bg); backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); box-shadow: var(--glass-edge); }
+.segmented.glassy > * { border-radius: 999px; height: 26px; padding: 0 12px; }
+
+/* 키캡, 출처 표식, 상태 점 */
+.kc { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--r-key);
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; color: var(--ink-2); background: var(--raised);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink) 12%, transparent); }
+button.pri .kc { color: var(--on-accent); background: color-mix(in srgb, var(--on-accent) 20%, transparent); box-shadow: none; }
+.src { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); }
+.src.ai { color: var(--accent-ink); }
+.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2); flex: none; }
+.dot.accent { background: var(--accent); } .dot.warn { background: var(--warn); } .dot.danger { background: var(--danger); } .dot.ok { background: var(--ok); }
+
+.toast { position: fixed; left: 50%; bottom: 48px; transform: translate(-50%, 8px); padding: 8px 16px; border-radius: 999px; font-size: 12px; opacity: 0; pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+  background: var(--glass-bg); backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); box-shadow: var(--glass-edge); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+::-webkit-scrollbar { width: 0; height: 0; }
