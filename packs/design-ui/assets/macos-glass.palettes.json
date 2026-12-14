@@ -1,0 +1,83 @@
+{
+ "contrast": [
+  [
+   "--ink",
+   "--surface",
+   4.5
+  ],
+  [
+   "--ink-2",
+   "--surface",
+   4.5
+  ],
+  [
+   "--accent-ink",
+   "--surface",
+   4.5
+  ],
+  [
+   "--on-accent",
+   "--accent",
+   4.5
+  ],
+  [
+   "--warn",
+   "--surface",
+   3
+  ],
+  [
+   "--danger",
+   "--surface",
+   3
+  ],
+  [
+   "--ok",
+   "--surface",
+   3
+  ]
+ ],
+ "palettes": [
+  {
+   "name": "시스템 다크",
+   "why": "macOS 로컬 앱은 시스템 다크 모드를 따르므로 Liquid Glass 다크 재질과 같은 명도 단계를 사용한다",
+   "vars": {
+    "--surface": "#1E1E20",
+    "--ink": "#F5F5F7",
+    "--ink-2": "#A1A1A6",
+    "--accent": "#0A6FE0",
+    "--accent-ink": "#5AA9FF",
+    "--ok": "#30D158",
+    "--warn": "#FFB340",
+    "--danger": "#FF6961",
+    "--wall-1": "#1C344F",
+    "--wall-2": "#4A2C20",
+    "--wall-3": "#0F141C",
+    "--wall-4": "#1A212C"
+   }
+  },
+  {
+   "name": "색각 이상 대응",
+   "why": "상태를 색으로도 구분하므로 적록 축 대신 파랑, 주황, 자주 축으로 나눈다",
+   "vars": {
+    "--ok": "#0060B0",
+    "--warn": "#B35900",
+    "--danger": "#8E2C8E",
+    "--accent": "#0057B8",
+    "--accent-ink": "#0057B8"
+   }
+  },
+  {
+   "name": "대비 증가",
+   "why": "macOS 손쉬운 사용의 대비 증가 설정에 맞춰 글자와 상태 색을 한 단계 진하게 한다",
+   "vars": {
+    "--ink": "#000000",
+    "--ink-2": "#4A4A4F",
+    "--accent": "#0050B0",
+    "--accent-ink": "#0050B0",
+    "--danger": "#B0000F",
+    "--warn": "#8F4000",
+    "--ok": "#1B6E30"
+   }
+  }
+ ]
+}

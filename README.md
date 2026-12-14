@@ -27,7 +27,9 @@ harness/
 ├── .github/
 │   ├── pull_request_template.md       # 작업 브랜치 → develop
 │   ├── PULL_REQUEST_TEMPLATE/release.md # develop → main
-│   └── workflows/auto-merge-develop.yml
+│   └── workflows/
+│       ├── auto-merge-develop.yml
+│       └── assign-owner.yml
 ├── bin/harness             # 코어 (조회, 로드, 실행)
 ├── install/
 │   ├── install-claude.sh   # Claude Code 연결
